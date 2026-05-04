@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Backend secrets & runtime
+backend/.env
+backend/*.db
+backend/*.db-journal
+backend/*.db-shm
+backend/*.db-wal
+
+# PDF extraction working dir (re-derivable from source PDF)
+extracted/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Server logs
+/tmp/yamaha-server.log

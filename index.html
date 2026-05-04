@@ -1,0 +1,1618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JP Motors — Authorised Yamaha Dealership</title>
+  <meta name="description" content="JP Motors — authorised Yamaha dealership in New Delhi. Explore the full range of motorcycles, scooters and EVs. Test rides, EMI, insurance, on-road service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* ===== Yamaha-inspired light design system =====
+       Blue:    #0A1A4A (Yamaha deep navy)
+       Blue 2:  #1E3A8A (action blue)
+       Red:     #E60012 (Yamaha red — used sparingly for CTAs / emphasis)
+       Surface: #FFFFFF / #F4F6FA / #E5E9F0
+       Ink:     #0B1220 (primary text)
+       Muted:   #5B6478 (secondary text)
+    */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0B1220',
+            sub:    '#5B6478',
+            line:   '#E5E9F0',
+            surface:'#F4F6FA',
+            soft:   '#FAFBFD',
+            navy:   '#0A1A4A',
+            navy2:  '#1E3A8A',
+            red:    '#E60012',
+            red2:   '#B8000F',
+            accent: '#3450C8',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"','Inter','sans-serif'],
+            body:    ['Inter','system-ui','sans-serif'],
+          },
+          boxShadow: {
+            card:  '0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.06)',
+            cardH: '0 1px 2px rgba(11,18,32,.06), 0 16px 36px rgba(11,18,32,.10)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html,body{background:#fff;color:#0B1220}
+    body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    h1,h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.005em}
+    .view{display:none}.view.active{display:block}
+    .nav-link{color:#0B1220;font-weight:600;letter-spacing:.04em;font-size:13px;position:relative;padding:6px 0;transition:color .2s}
+    .nav-link:hover{color:#0A1A4A}
+    .nav-link.active{color:#0A1A4A}
+    .nav-link.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#0A1A4A}
+    .pill{background:#fff;border:1px solid #E5E9F0;color:#0B1220}
+    .pill-active{background:#0A1A4A;color:#fff;border:1px solid #0A1A4A}
+    .btn-primary{background:#0A1A4A;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+    .btn-primary:hover{background:#1E3A8A}
+    .btn-ghost{background:#fff;border:1px solid #0A1A4A;color:#0A1A4A;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+    .btn-ghost:hover{background:#0A1A4A;color:#fff}
+    .eyebrow{color:#0A1A4A;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+    .h-section{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;color:#0A1A4A}
+    .drawer{transform:translateX(-100%);transition:transform .3s ease}
+    .drawer.open{transform:translateX(0)}
+    /* ===== Mobile bottom-nav ===== */
+    .m-tab{color:#5B6478;transition:color .2s}
+    .m-tab .m-icon{transition:transform .25s cubic-bezier(.2,.8,.2,1), color .2s}
+    .m-pill{
+      position:absolute; top:0; left:50%; transform:translateX(-50%) scaleX(0);
+      width:36px; height:3px; border-radius:0 0 999px 999px;
+      background:#0A1A4A; transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .m-tab.active{color:#0A1A4A}
+    .m-tab.active .m-icon{transform:translateY(-1px) scale(1.06)}
+    .m-tab.active .m-pill{transform:translateX(-50%) scaleX(1)}
+    /* Tap feedback */
+    .m-tab:active .m-icon{transform:scale(.92)}
+    /* Add space below content so bottom nav doesn't cover footer on mobile */
+    @media (max-width: 1023.98px){
+      footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+    }
+    .ring-card{box-shadow:0 1px 2px rgba(11,18,32,.04),0 8px 24px rgba(11,18,32,.06)}
+    .ring-card:hover{box-shadow:0 1px 2px rgba(11,18,32,.06),0 16px 36px rgba(11,18,32,.10)}
+    /* Bike card image bg — pale gradient so dark cutouts pop */
+    .bike-img{background:linear-gradient(180deg,#F4F6FA 0%,#E5E9F0 100%)}
+    /* ===== Scroll reveal animations ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+      .reveal.in{opacity:1;transform:none}
+      .reveal-l{opacity:0;transform:translateX(-32px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+      .reveal-l.in{opacity:1;transform:none}
+      .reveal-r{opacity:0;transform:translateX(32px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+      .reveal-r.in{opacity:1;transform:none}
+      .reveal-scale{opacity:0;transform:scale(.94);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+      .reveal-scale.in{opacity:1;transform:none}
+      /* stagger children inside .stagger */
+      .stagger > *{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+      .stagger.in > *{opacity:1;transform:none}
+      .stagger.in > *:nth-child(1){transition-delay:.05s}
+      .stagger.in > *:nth-child(2){transition-delay:.12s}
+      .stagger.in > *:nth-child(3){transition-delay:.19s}
+      .stagger.in > *:nth-child(4){transition-delay:.26s}
+      .stagger.in > *:nth-child(5){transition-delay:.33s}
+      .stagger.in > *:nth-child(6){transition-delay:.40s}
+      .stagger.in > *:nth-child(7){transition-delay:.47s}
+      .stagger.in > *:nth-child(8){transition-delay:.54s}
+    }
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+
+  <!-- ============== HEADER ============== -->
+  <header class="bg-white border-b border-line sticky top-0 z-40">
+    <div class="max-w-[1280px] mx-auto px-4 lg:px-8 h-[72px] grid grid-cols-[auto_1fr_auto] items-center gap-4 lg:gap-8">
+      <!-- Left: hamburger + logo -->
+      <div class="flex items-center gap-3">
+        <button id="menuBtn" class="lg:hidden text-ink" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#/home" data-route="home" class="flex items-center gap-2.5 group" aria-label="JP Motors home">
+          <!-- New Logo -->
+          <img src="assets/new-logo-red-transparent.png" alt="JP Motors" class="h-10 lg:h-12 w-auto object-contain shrink-0" />
+        </a>
+      </div>
+
+      <!-- Center: navigation -->
+      <nav class="hidden lg:flex items-center justify-center gap-8 xl:gap-10">
+        <a href="#/home"        data-route="home"        class="nav-link">HOME</a>
+        <a href="#/about"       data-route="about"       class="nav-link">ABOUT</a>
+        <a href="#/motorcycle"  data-route="motorcycle"  class="nav-link">MOTORCYCLES</a>
+        <a href="#/scooters"    data-route="scooters"    class="nav-link">SCOOTERS</a>
+        <a href="#/gallery"     data-route="gallery"     class="nav-link">GALLERY</a>
+        <a href="#/contact"     data-route="contact"     class="nav-link">CONTACT</a>
+      </nav>
+      <span class="lg:hidden"></span>
+
+      <!-- Right: actions -->
+      <div class="flex items-center gap-2 lg:gap-3 justify-end">
+        <button id="searchBtn" aria-label="Search" class="size-10 grid place-items-center text-ink hover:text-navy rounded-full hover:bg-surface transition">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="tel:+919876543210" class="hidden md:inline-flex items-center gap-2 btn-primary px-5 py-2.5 rounded">
+          <svg viewBox="0 0 24 24" class="size-[14px]" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.6-.4 1-.2 1.1.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A18 18 0 0 1 1 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.7.1.4 0 .7-.2 1l-2.3 2.1z"/></svg>
+          CALL NOW
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="drawerOverlay" class="fixed inset-0 bg-black/40 z-50 hidden"></div>
+  <aside id="drawer" class="drawer fixed top-0 left-0 bottom-0 w-[280px] bg-white border-r border-line z-50 px-6 py-5">
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/new-logo-red-transparent.png" alt="JP Motors" class="h-10 w-auto object-contain shrink-0" />
+      </div>
+      <button id="drawerClose" aria-label="Close menu"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="flex flex-col gap-5">
+      <a href="#/home"       data-route="home"       class="nav-link">HOME</a>
+      <a href="#/about"      data-route="about"      class="nav-link">ABOUT US</a>
+      <a href="#/motorcycle" data-route="motorcycle" class="nav-link">MOTORCYCLES</a>
+      <a href="#/scooters"   data-route="scooters"   class="nav-link">SCOOTERS</a>
+      <a href="#/gallery"    data-route="gallery"    class="nav-link">GALLERY</a>
+      <a href="#/contact"    data-route="contact"    class="nav-link">CONTACT US</a>
+    </nav>
+    <a href="tel:+919876543210" class="mt-8 inline-flex items-center justify-center gap-2 btn-primary px-5 py-3 rounded w-full">CALL +91 98765 43210</a>
+  </aside>
+
+  <!-- Search overlay -->
+  <div id="searchOverlay" class="fixed inset-0 bg-navy/80 backdrop-blur-md z-[60] hidden">
+    <!-- Top bar (replaces header visually) -->
+    <div class="bg-navy shadow-2xl">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-5 flex items-center gap-4">
+        <span class="font-display font-bold text-white text-[20px] hidden sm:inline">JP MOTORS</span>
+        <div class="flex-1 flex items-center gap-3 bg-white rounded-full pl-5 pr-2 py-2 shadow-lg">
+          <svg viewBox="0 0 24 24" class="size-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" autofocus placeholder="Search bikes, scooters…" class="flex-1 bg-transparent text-ink text-base lg:text-lg outline-none placeholder:text-sub py-1.5" />
+          <button id="searchClear" class="size-8 grid place-items-center text-sub hover:text-ink rounded-full hover:bg-line transition" aria-label="Clear">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <button id="searchClose" aria-label="Close search" class="size-10 grid place-items-center text-white hover:bg-white/10 rounded-full transition shrink-0">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Results panel -->
+    <div class="max-w-[1280px] mx-auto px-4 lg:px-8 pt-6 pb-10">
+      <div id="searchResults" class="bg-white rounded-2xl shadow-2xl max-h-[70vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ============== HOME ============== -->
+  <section id="view-home" class="view">
+    <!-- Hero -->
+    <section class="relative bg-soft border-b border-line">
+      <div id="heroSlides" class="relative w-full aspect-[1920/720] min-h-[260px] sm:min-h-[360px] lg:min-h-[520px] overflow-hidden">
+        <img data-slide="0" src="assets/hero-r15m.png"   class="hero-slide absolute inset-0 size-full object-cover transition-opacity duration-700 opacity-100" />
+        <img data-slide="1" src="assets/hero-fzs-fi.png" class="hero-slide absolute inset-0 size-full object-cover transition-opacity duration-700 opacity-0" />
+        <img data-slide="2" src="assets/hero-xsr155.png" class="hero-slide absolute inset-0 size-full object-cover transition-opacity duration-700 opacity-0" />
+        <img data-slide="3" src="assets/hero-rayz.png"   class="hero-slide absolute inset-0 size-full object-cover transition-opacity duration-700 opacity-0" />
+
+        <div id="heroDots" class="absolute right-6 lg:right-12 bottom-6 flex gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Hero CTA strip -->
+    <section class="bg-navy text-white">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-7 lg:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div>
+          <p class="text-white/70 font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs">Authorised Yamaha Dealership</p>
+          <h2 class="font-display font-bold text-white text-[22px] sm:text-[26px] lg:text-[36px] leading-tight mt-1 uppercase">Ride the Call of the Blue</h2>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <a href="#/motorcycle" class="bg-white text-navy font-bold uppercase tracking-[0.06em] text-[13px] px-6 py-3 rounded hover:bg-line transition text-center whitespace-nowrap">Explore Motorcycles</a>
+          <a href="#/contact"    class="border border-white/40 text-white font-bold uppercase tracking-[0.06em] text-[13px] px-6 py-3 rounded hover:bg-white hover:text-navy transition text-center whitespace-nowrap">Book Test Ride</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Featured Bikes -->
+    <section class="bg-soft border-y border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <p class="eyebrow">Our Collection</p>
+            <h2 class="h-section text-[32px] lg:text-[44px] mt-1">Featured Bikes</h2>
+          </div>
+          <a href="#/motorcycle" class="group hidden sm:inline-flex items-center gap-2 text-navy font-semibold text-sm hover:gap-3 transition-all">View all
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Scooter banner -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+      <div class="bg-navy rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[340px]">
+        <div class="p-8 lg:p-12 text-white flex flex-col justify-center">
+          <p class="text-white/70 font-bold tracking-[0.22em] uppercase text-xs">Also Available</p>
+          <h3 class="font-display font-bold uppercase text-[34px] lg:text-[44px] leading-[1] mt-3">Scooter Collection</h3>
+          <p class="text-white/75 mt-4 max-w-md">Stylish, fuel-efficient scooters built for the city — from automatic transmission to advanced hybrid features. Find your daily ride.</p>
+          <a href="#/scooters" class="group inline-flex items-center gap-2 mt-7 bg-white text-navy hover:bg-line transition px-7 py-3 rounded font-bold uppercase tracking-[0.06em] text-[13px] w-fit">
+            Explore Scooters
+            <svg viewBox="0 0 24 24" class="size-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="relative bg-white min-h-[260px] lg:min-h-[340px]">
+          <img src="assets/scooter-lineup.png" class="absolute inset-0 size-full object-cover" alt="Yamaha scooter line-up" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="bg-surface border-y border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+        <div class="text-center mb-10">
+          <p class="eyebrow">Why Us</p>
+          <h2 class="h-section text-[32px] lg:text-[44px] mt-1">Why Choose Our Showroom</h2>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          <div class="bg-white rounded-xl p-6 ring-card border border-line">
+            <div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2l2-7 4 14 3-9 2 6h5"/></svg>
+            </div>
+            <h3 class="mt-4 h-section text-[20px]">Finance Support</h3>
+            <p class="mt-2 text-sub text-sm leading-relaxed">Easy EMI options with major banks to make your dream machine a reality.</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 ring-card border border-line">
+            <div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="mt-4 h-section text-[20px]">Insurance Help</h3>
+            <p class="mt-2 text-sub text-sm leading-relaxed">Hassle-free insurance processing with comprehensive coverage plans.</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 ring-card border border-line">
+            <div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <h3 class="mt-4 h-section text-[20px]">Genuine Vehicles</h3>
+            <p class="mt-2 text-sub text-sm leading-relaxed">100% authentic certified bikes direct from the factory with full warranty.</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 ring-card border border-line">
+            <div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13v9H3zM16 9h4l2 3v3h-6"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="18.5" cy="17" r="1.8"/></svg>
+            </div>
+            <h3 class="mt-4 h-section text-[20px]">Fast Delivery</h3>
+            <p class="mt-2 text-sub text-sm leading-relaxed">Quick registration and on-road delivery. We value your time as much as your passion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+      <div class="text-center mb-10">
+        <p class="eyebrow">What We Offer</p>
+        <h2 class="h-section text-[32px] lg:text-[44px] mt-1">Our Services</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13v9H3zM16 9h4l2 3v3h-6"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="18.5" cy="17" r="1.8"/></svg></div><div><h4 class="h-section text-[18px]">Vehicle Delivery</h4><p class="mt-1 text-sub text-sm">Doorstep delivery with proper documentation handling.</p></div></div>
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 7 3 3-7 7H7v-3z"/><path d="m17 4 3 3"/></svg></div><div><h4 class="h-section text-[18px]">Service Guidance</h4><p class="mt-1 text-sub text-sm">Expert maintenance tips and comprehensive service scheduling.</p></div></div>
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4 class="h-section text-[18px]">Insurance Processing</h4><p class="mt-1 text-sub text-sm">Quick insurance renewals and new policy issuance at best rates.</p></div></div>
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><div><h4 class="h-section text-[18px]">Gallery Events</h4><p class="mt-1 text-sub text-sm">Regular launch events and exclusive community meet-ups.</p></div></div>
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div><div><h4 class="h-section text-[18px]">Accessories Fitting</h4><p class="mt-1 text-sub text-sm">Genuine accessories installation by certified Yamaha technicians.</p></div></div>
+        <div class="bg-white border border-line rounded-xl p-6 flex gap-4 ring-card"><div class="size-10 shrink-0 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 18c.6-2 2-3 4-3s3 1 3 3"/></svg></div><div><h4 class="h-section text-[18px]">Registration Assist</h4><p class="mt-1 text-sub text-sm">Complete RTO registration support from start to finish.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-surface border-t border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+        <div class="text-center mb-10">
+          <p class="eyebrow">Testimonials</p>
+          <h2 class="h-section text-[32px] lg:text-[44px] mt-1">What Our Customers Say</h2>
+        </div>
+        <div id="testimonialGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="eyebrow">Get In Touch</p>
+          <h2 class="h-section text-[36px] lg:text-[52px] mt-1">Visit Our Showroom</h2>
+          <p class="text-sub mt-4 max-w-md">Experience our collection in person. Our team is ready to help you find the perfect ride.</p>
+          <ul class="mt-7 space-y-4 text-sm">
+            <li class="flex items-start gap-3"><span class="size-9 grid place-items-center bg-navy text-white rounded-md shrink-0">📍</span><span class="text-ink"><b class="block">Showroom</b>123 Motor Avenue, Auto District,<br/>New Delhi — 110001</span></li>
+            <li class="flex items-start gap-3"><span class="size-9 grid place-items-center bg-navy text-white rounded-md shrink-0">📞</span><span class="text-ink"><b class="block">Phone</b>+91 98765 43210</span></li>
+            <li class="flex items-start gap-3"><span class="size-9 grid place-items-center bg-navy text-white rounded-md shrink-0">✉</span><span class="text-ink"><b class="block">Email</b>hello@jpmotors.in</span></li>
+          </ul>
+          <a href="#/contact" class="inline-block mt-7 btn-primary px-7 py-3 rounded">Contact Us</a>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-line">
+          <img src="assets/map.png" class="w-full h-[320px] lg:h-[420px] object-cover" />
+          <a href="https://maps.google.com" target="_blank" class="absolute top-3 left-3 btn-primary px-4 py-1.5 rounded inline-flex items-center gap-1">View map <svg viewBox="0 0 24 24" class="inline-block size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============== ABOUT ============== -->
+  <section id="view-about" class="view">
+    <!-- Page hero (full-bleed image with overlay text) -->
+    <div class="relative w-full overflow-hidden">
+      <div class="relative w-full aspect-[1920/520] min-h-[260px] sm:min-h-[340px] lg:min-h-[460px] overflow-hidden">
+        <img src="assets/showroom.png" class="absolute inset-0 size-full object-cover" />
+        <!-- Dark overlay for text legibility -->
+        <div class="absolute inset-0 bg-navy/55"></div>
+        <!-- Centered text -->
+        <div class="absolute inset-0 grid place-items-center px-4 lg:px-12 text-center">
+          <div>
+            <p class="text-white/85 font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs">About JP Motors</p>
+            <h1 class="font-display font-bold text-white text-[28px] sm:text-[40px] lg:text-[64px] leading-[1] mt-3 uppercase drop-shadow-lg">Precision Engineered Passion</h1>
+            <p class="text-white/90 mt-3 sm:mt-4 max-w-2xl mx-auto text-xs sm:text-sm lg:text-base">More than a showroom — a sanctuary for the machine. Where high-performance Yamaha engineering meets uncompromising customer service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="eyebrow">Our Story</p>
+          <h2 class="h-section text-[32px] lg:text-[44px] mt-1">Passion for Motorcycles<br/>since 2014</h2>
+          <p class="mt-5 text-sub leading-relaxed">JP Motors is an authorised Yamaha dealership dedicated to bringing you the finest two-wheelers. With over a decade of experience, we've built our reputation on trust, transparency, and an unwavering commitment to quality.</p>
+          <p class="mt-4 text-sub leading-relaxed">Our showroom features a carefully curated collection — from track-bred R-series sport bikes to efficient daily commuters and the latest Yamaha electric line-up. Every vehicle is genuine, thoroughly inspected, and backed by full factory warranty.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden ring-card">
+          <img src="assets/about-race.png" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-soft border-l-[3px] border-navy rounded-r-md py-5 px-5"><div class="text-navy font-display font-bold text-[40px] lg:text-[48px] leading-none tabular-nums"><span class="count" data-target="10">0</span><span>+</span></div><div class="text-sub text-xs uppercase tracking-[0.18em] mt-2">Years of Expertise</div></div>
+        <div class="bg-soft border-l-[3px] border-navy rounded-r-md py-5 px-5"><div class="text-navy font-display font-bold text-[40px] lg:text-[48px] leading-none tabular-nums"><span class="count" data-target="5000" data-format="comma">0</span><span>+</span></div><div class="text-sub text-xs uppercase tracking-[0.18em] mt-2">Happy Customers</div></div>
+        <div class="bg-soft border-l-[3px] border-navy rounded-r-md py-5 px-5"><div class="text-navy font-display font-bold text-[40px] lg:text-[48px] leading-none tabular-nums"><span class="count" data-target="500">0</span><span>+</span></div><div class="text-sub text-xs uppercase tracking-[0.18em] mt-2">Bikes Delivered</div></div>
+        <div class="bg-soft border-l-[3px] border-navy rounded-r-md py-5 px-5"><div class="text-navy font-display font-bold text-[40px] lg:text-[48px] leading-none tabular-nums"><span class="count" data-target="50">0</span><span>+</span></div><div class="text-sub text-xs uppercase tracking-[0.18em] mt-2">Models Available</div></div>
+      </div>
+
+      <!-- Mission / Vision -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white border border-line rounded-2xl p-8 ring-card">
+          <div class="size-12 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-6" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg></div>
+          <h3 class="mt-4 h-section text-[24px]">Our Mission</h3>
+          <p class="mt-2 text-sub leading-relaxed">To deliver an exceptional buying experience by offering genuine, high-quality Yamaha motorcycles and scooters with transparent pricing, comprehensive support, and unmatched customer service.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-8 ring-card">
+          <div class="size-12 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3 class="mt-4 h-section text-[24px]">Our Vision</h3>
+          <p class="mt-2 text-sub leading-relaxed">To become the most trusted Yamaha showroom in North India — known for authenticity, customer satisfaction, and a deep passion for the riding community.</p>
+        </div>
+      </div>
+
+      <!-- What sets us apart -->
+      <div class="mt-16">
+        <h2 class="h-section text-center text-[28px] lg:text-[36px]">What Sets Us Apart</h2>
+        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-soft rounded-xl p-6 text-center border border-line"><div class="size-11 mx-auto grid place-items-center bg-white rounded-lg text-navy shadow-card"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5z"/></svg></div><h4 class="mt-4 h-section text-[18px]">Genuine Products</h4><p class="mt-1 text-sub text-sm">Every vehicle verified for authenticity</p></div>
+          <div class="bg-soft rounded-xl p-6 text-center border border-line"><div class="size-11 mx-auto grid place-items-center bg-white rounded-lg text-navy shadow-card"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 1 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div><h4 class="mt-4 h-section text-[18px]">Expert Team</h4><p class="mt-1 text-sub text-sm">Passionate and knowledgeable staff</p></div>
+          <div class="bg-soft rounded-xl p-6 text-center border border-line"><div class="size-11 mx-auto grid place-items-center bg-white rounded-lg text-navy shadow-card"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 18c.6-2 2-3 4-3s3 1 3 3"/></svg></div><h4 class="mt-4 h-section text-[18px]">After-Sales Support</h4><p class="mt-1 text-sub text-sm">Continued guidance post purchase</p></div>
+          <div class="bg-soft rounded-xl p-6 text-center border border-line"><div class="size-11 mx-auto grid place-items-center bg-white rounded-lg text-navy shadow-card"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11h2v9H7zM15 7h2v13h-2zM11 4h2v16h-2z"/></svg></div><h4 class="mt-4 h-section text-[18px]">Best Pricing</h4><p class="mt-1 text-sub text-sm">Competitive and transparent pricing</p></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============== MOTORCYCLE ============== -->
+  <section id="view-motorcycle" class="view">
+    <div class="relative border-b border-line">
+      <div class="relative w-full aspect-[1920/720] min-h-[260px] sm:min-h-[360px] lg:min-h-[600px] overflow-hidden">
+        <img id="motoHeroImg" src="assets/hero-r15m.png" class="absolute inset-0 size-full object-cover" />
+      </div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 lg:py-14">
+      <div class="flex flex-wrap gap-2.5" id="series-tabs">
+        <button data-series="all" class="pill-active text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">All Models</button>
+        <button data-series="r"   class="pill        text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">R-Series</button>
+        <button data-series="mt"  class="pill        text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">MT-Series</button>
+        <button data-series="fz"  class="pill        text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">FZ-Series</button>
+        <button data-series="xsr" class="pill        text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">XSR / FZ-X</button>
+      </div>
+      <div id="grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============== SCOOTERS ============== -->
+  <section id="view-scooters" class="view">
+    <div class="relative border-b border-line">
+      <div class="relative w-full aspect-[1920/720] min-h-[260px] sm:min-h-[360px] lg:min-h-[600px] overflow-hidden">
+        <img id="scootHeroImg" src="assets/hero-fascino-banner.jpg" class="absolute inset-0 size-full object-cover" />
+      </div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 lg:py-14">
+      <div class="flex gap-2.5" id="scoot-tabs">
+        <button data-cat="scooter" class="pill-active text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">Petrol Scooters</button>
+        <button data-cat="ev"      class="pill        text-[13px] tracking-[0.08em] font-bold uppercase px-5 py-2.5 rounded-full">Electric (EV)</button>
+      </div>
+      <div id="scootGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============== GALLERY ============== -->
+  <section id="view-gallery" class="view">
+
+    <!-- Cinematic banner -->
+    <div class="relative overflow-hidden bg-navy">
+      <img src="assets/gallery-black-custom.png" class="absolute inset-0 size-full object-cover opacity-50" />
+      <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-navy/20"></div>
+      <div class="relative max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-28">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-10 sm:w-12 bg-white/60"></span>
+          <p class="text-white/85 font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs">Gallery · 2026</p>
+        </div>
+        <h1 class="font-display font-bold text-white text-[36px] sm:text-[48px] lg:text-[88px] leading-[0.95] mt-4 uppercase">The Kinetic<br/><span class="text-white/70 italic font-normal">Liturgy</span></h1>
+        <p class="text-white/80 mt-4 sm:mt-5 max-w-xl text-sm sm:text-base lg:text-lg">Capturing the raw frequency of high-performance machinery — a visual study of speed, shadow, and the surgical precision of Yamaha engineering.</p>
+
+      </div>
+    </div>
+
+    <!-- Counter row -->
+    <div class="bg-soft border-b border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 text-sm">
+        <div class="flex items-center gap-6">
+          <span class="text-sub uppercase tracking-wider text-xs hidden sm:inline">Showing</span>
+          <span class="text-ink font-display font-bold text-[20px]"><span id="galleryCount">8</span> images</span>
+        </div>
+        <div class="flex flex-wrap gap-2.5" id="gallery-tabs">
+          <button data-cat="all"      class="bg-navy text-white text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full shadow-md">All</button>
+          <button data-cat="showroom" class="bg-white text-sub hover:text-ink hover:bg-gray-50 border border-line text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full transition-colors">Showroom</button>
+          <button data-cat="bikes"    class="bg-white text-sub hover:text-ink hover:bg-gray-50 border border-line text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full transition-colors">Motorcycles</button>
+          <button data-cat="lifestyle" class="bg-white text-sub hover:text-ink hover:bg-gray-50 border border-line text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full transition-colors">Lifestyle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masonry grid -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 lg:py-16">
+      <div id="galleryGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 auto-rows-[180px] lg:auto-rows-[220px]"></div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-[70] hidden grid place-items-center px-4">
+      <button id="lbClose" class="absolute top-5 right-5 size-11 grid place-items-center bg-white/10 hover:bg-white/20 text-white rounded-full">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+      <button id="lbPrev" class="absolute left-5 top-1/2 -translate-y-1/2 size-12 grid place-items-center bg-white/10 hover:bg-white/20 text-white rounded-full">
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button id="lbNext" class="absolute right-5 top-1/2 -translate-y-1/2 size-12 grid place-items-center bg-white/10 hover:bg-white/20 text-white rounded-full">
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <img id="lbImg" class="max-w-[92vw] max-h-[88vh] rounded-lg" />
+      <div id="lbCaption" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/85 text-sm bg-white/10 backdrop-blur px-4 py-2 rounded-full"></div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT ============== -->
+  <section id="view-contact" class="view">
+
+    <!-- Cinematic banner -->
+    <div class="relative overflow-hidden bg-navy">
+      <img src="assets/about-race.png" class="absolute inset-0 size-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-navy/30"></div>
+      <div class="relative max-w-[1280px] mx-auto px-4 lg:px-8 py-12 sm:py-16 lg:py-24">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-10 sm:w-12 bg-white/60"></span>
+          <p class="text-white/85 font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs">Get In Touch</p>
+        </div>
+        <h1 class="font-display font-bold text-white text-[36px] sm:text-[44px] lg:text-[72px] leading-[1] mt-3 sm:mt-4 uppercase">Let's start<br/><span class="text-white/70 italic font-normal">your ride.</span></h1>
+        <p class="text-white/85 mt-4 sm:mt-5 max-w-xl text-sm sm:text-base lg:text-lg">Visit our New Delhi showroom, drop a message, or call us directly. Our team responds to every enquiry within 24 hours.</p>
+        <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+          <a href="tel:+919876543210" class="bg-white text-navy hover:bg-line transition px-6 py-3 rounded inline-flex items-center justify-center gap-2 font-bold uppercase tracking-[0.06em] text-[13px] whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.6-.4 1-.2 1.1.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A18 18 0 0 1 1 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.7.1.4 0 .7-.2 1l-2.3 2.1z"/></svg>
+            +91 98765 43210
+          </a>
+          <a href="mailto:hello@jpmotors.in" class="border border-white/40 text-white hover:bg-white hover:text-navy transition px-6 py-3 rounded inline-flex items-center justify-center gap-2 font-bold uppercase tracking-[0.06em] text-[13px] whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            hello@jpmotors.in
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick stats strip -->
+    <div class="bg-white border-b border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 text-center">
+        <div><div class="text-navy font-display font-bold text-[22px] sm:text-[28px] lg:text-[32px] leading-none tabular-nums">&lt; <span class="count" data-target="24">0</span>h</div><div class="text-sub text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1">Response Time</div></div>
+        <div><div class="text-navy font-display font-bold text-[22px] sm:text-[28px] lg:text-[32px] leading-none tabular-nums"><span class="count" data-target="7">0</span> Days</div><div class="text-sub text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1">Open All Week</div></div>
+        <div><div class="text-navy font-display font-bold text-[22px] sm:text-[28px] lg:text-[32px] leading-none tabular-nums"><span class="count" data-target="5000" data-format="comma">0</span>+</div><div class="text-sub text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1">Happy Riders</div></div>
+        <div><div class="text-navy font-display font-bold text-[22px] sm:text-[28px] lg:text-[32px] leading-none tabular-nums"><span class="count" data-target="10">0</span>+ Yrs</div><div class="text-sub text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1">Yamaha Dealer</div></div>
+      </div>
+    </div>
+
+    <!-- Form + map split -->
+    <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 lg:py-20">
+      <div class="bg-white rounded-3xl ring-card border border-line overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+
+        <!-- Left: Navy promo panel -->
+        <aside class="lg:col-span-5 bg-navy text-white p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+          <!-- subtle texture -->
+          <div class="absolute -right-20 -bottom-20 size-80 rounded-full bg-white/5"></div>
+          <div class="absolute right-10 -top-20 size-48 rounded-full bg-white/5"></div>
+          <div class="relative">
+            <p class="text-white/70 font-bold tracking-[0.22em] uppercase text-xs">Showroom Details</p>
+            <h2 class="font-display font-bold uppercase text-[28px] lg:text-[32px] mt-2 leading-tight">Drop by, ride out.</h2>
+            <p class="text-white/75 mt-4 text-sm leading-relaxed">Walk in for a test ride, browse the full Yamaha range, or speak to our finance team about EMI plans.</p>
+
+            <ul class="mt-8 space-y-5">
+              <li class="flex gap-4 items-start">
+                <div class="size-11 grid place-items-center bg-white/15 rounded-lg shrink-0">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold uppercase tracking-wider text-[12px] text-white/60">Address</div>
+                  <div class="text-white text-[15px] mt-0.5 leading-snug">123 Motor Avenue, Auto District,<br/>New Delhi — 110001</div>
+                </div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <div class="size-11 grid place-items-center bg-white/15 rounded-lg shrink-0">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.6-.4 1-.2 1.1.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A18 18 0 0 1 1 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.7.1.4 0 .7-.2 1l-2.3 2.1z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold uppercase tracking-wider text-[12px] text-white/60">Phone</div>
+                  <a href="tel:+919876543210" class="text-white text-[15px] mt-0.5 block hover:text-white/80">+91 98765 43210</a>
+                </div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <div class="size-11 grid place-items-center bg-white/15 rounded-lg shrink-0">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold uppercase tracking-wider text-[12px] text-white/60">Email</div>
+                  <a href="mailto:hello@jpmotors.in" class="text-white text-[15px] mt-0.5 block hover:text-white/80">hello@jpmotors.in</a>
+                </div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <div class="size-11 grid place-items-center bg-white/15 rounded-lg shrink-0">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold uppercase tracking-wider text-[12px] text-white/60">Service Hours</div>
+                  <div class="text-white text-[13px] sm:text-[14px] mt-1 space-y-1">
+                    <div class="flex justify-between gap-2"><span class="text-white/70">Mon–Sat</span><span class="text-right whitespace-nowrap">9 AM – 8 PM</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-white/70">Sunday</span><span class="text-right whitespace-nowrap">10 AM – 5 PM</span></div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mt-8 pt-6 border-t border-white/15 flex items-center gap-4">
+              <span class="text-white/70 text-xs uppercase tracking-wider">Follow us</span>
+              <div class="flex gap-2">
+                <a href="#" aria-label="Instagram" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-white hover:text-navy text-white transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M12 2c2.7 0 3 0 4.1.1 1.1 0 1.8.2 2.4.5.7.3 1.2.6 1.7 1.2.6.5 1 1 1.2 1.7.3.6.5 1.3.5 2.4.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c0 1.1-.2 1.8-.5 2.4-.3.7-.6 1.2-1.2 1.7-.5.6-1 1-1.7 1.2-.6.3-1.3.5-2.4.5-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1.1 0-1.8-.2-2.4-.5-.7-.3-1.2-.6-1.7-1.2-.6-.5-1-1-1.2-1.7-.3-.6-.5-1.3-.5-2.4C2 15 2 14.7 2 12s0-3 .1-4.1c0-1.1.2-1.8.5-2.4.3-.7.6-1.2 1.2-1.7.5-.6 1-1 1.7-1.2.6-.3 1.3-.5 2.4-.5C9 2 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></a>
+                <a href="#" aria-label="Facebook" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-white hover:text-navy text-white transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v3H6v4h3v8h4z"/></svg></a>
+                <a href="#" aria-label="YouTube" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-white hover:text-navy text-white transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M22 7c-.2-1.3-.8-2.3-2-2.5C17.5 4 12 4 12 4s-5.5 0-8 .5C2.8 4.7 2.2 5.7 2 7c-.5 2-.5 5-.5 5s0 3 .5 5c.2 1.3.8 2.3 2 2.5C6.5 20 12 20 12 20s5.5 0 8-.5c1.2-.2 1.8-1.2 2-2.5.5-2 .5-5 .5-5s0-3-.5-5zM10 15V9l5 3-5 3z"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Form -->
+        <form class="lg:col-span-7 p-6 sm:p-8 lg:p-12" onsubmit="event.preventDefault();contactSubmit(this);">
+          <div class="flex items-center gap-3"><span class="h-1.5 w-12 bg-navy rounded-full"></span><span class="eyebrow">Enquiry Form</span></div>
+          <h3 class="h-section text-[28px] lg:text-[36px] mt-3">Send us a message</h3>
+          <p class="text-sub mt-2 text-sm">Tell us what you're looking for — we'll match you with the right Yamaha and the best price.</p>
+
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs uppercase tracking-wider text-sub font-semibold">Full name *</span>
+              <input required name="name" class="mt-1.5 w-full bg-soft border border-line rounded-lg px-4 py-3 text-ink focus:border-navy focus:bg-white outline-none transition" placeholder="John Doe" />
+            </label>
+            <label class="block">
+              <span class="text-xs uppercase tracking-wider text-sub font-semibold">Phone *</span>
+              <input required name="phone" class="mt-1.5 w-full bg-soft border border-line rounded-lg px-4 py-3 text-ink focus:border-navy focus:bg-white outline-none transition" placeholder="+91 99999 99999" />
+            </label>
+          </div>
+
+          <label class="block mt-4">
+            <span class="text-xs uppercase tracking-wider text-sub font-semibold">Email *</span>
+            <input required type="email" name="email" class="mt-1.5 w-full bg-soft border border-line rounded-lg px-4 py-3 text-ink focus:border-navy focus:bg-white outline-none transition" placeholder="you@example.com" />
+          </label>
+
+          <div class="mt-4">
+            <span class="text-xs uppercase tracking-wider text-sub font-semibold">I'm interested in</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="interest" value="motorcycle" class="peer sr-only" checked />
+                <span class="px-4 py-2 rounded-full border border-line bg-soft peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy text-sm font-semibold transition inline-block">Motorcycles</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="interest" value="scooter" class="peer sr-only" />
+                <span class="px-4 py-2 rounded-full border border-line bg-soft peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy text-sm font-semibold transition inline-block">Scooters</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="interest" value="ev" class="peer sr-only" />
+                <span class="px-4 py-2 rounded-full border border-line bg-soft peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy text-sm font-semibold transition inline-block">Electric (EV)</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="interest" value="service" class="peer sr-only" />
+                <span class="px-4 py-2 rounded-full border border-line bg-soft peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy text-sm font-semibold transition inline-block">Service</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="interest" value="other" class="peer sr-only" />
+                <span class="px-4 py-2 rounded-full border border-line bg-soft peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy text-sm font-semibold transition inline-block">Other</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="block mt-4">
+            <span class="text-xs uppercase tracking-wider text-sub font-semibold">Specific model (optional)</span>
+            <input name="bike" class="mt-1.5 w-full bg-soft border border-line rounded-lg px-4 py-3 text-ink focus:border-navy focus:bg-white outline-none transition" placeholder="e.g. R15 V4, Aerox 155, EC-06" />
+          </label>
+
+          <label class="block mt-4">
+            <span class="text-xs uppercase tracking-wider text-sub font-semibold">Message</span>
+            <textarea rows="4" name="message" class="mt-1.5 w-full bg-soft border border-line rounded-lg px-4 py-3 text-ink focus:border-navy focus:bg-white outline-none transition resize-none" placeholder="Tell us about your requirements, preferred test-ride date, financing needs…"></textarea>
+          </label>
+
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <label class="flex items-start gap-2 text-xs text-sub cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 accent-[#0A1A4A]" />
+              <span>I agree to be contacted by JP Motors regarding my enquiry.</span>
+            </label>
+            <button class="group btn-primary px-7 py-3 rounded inline-flex items-center justify-center gap-2 hover:gap-3 transition-all">
+              Send Message
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Map -->
+      <div class="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 relative rounded-3xl overflow-hidden border border-line ring-card">
+          <img src="assets/map.png" class="w-full h-[300px] lg:h-[420px] object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/30 to-transparent pointer-events-none"></div>
+          <div class="absolute top-3 left-3 right-3 flex flex-col sm:flex-row items-start sm:justify-between gap-3">
+            <div class="bg-white rounded-xl p-3 sm:p-4 shadow-card max-w-xs">
+              <p class="eyebrow">Find Us</p>
+              <p class="font-display font-bold text-navy text-[16px] sm:text-[18px] mt-1">JP Motors Showroom</p>
+              <p class="text-sub text-[11px] sm:text-xs mt-1">123 Motor Avenue, Auto District, New Delhi — 110001</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="btn-primary px-4 py-2.5 rounded inline-flex items-center gap-2 shadow-card text-[12px] whitespace-nowrap shrink-0">
+              Get Directions
+              <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Side cards -->
+        <div class="space-y-4">
+          <a href="tel:+919876543210" class="block bg-navy text-white rounded-3xl p-6 ring-card hover:bg-navy2 transition group">
+            <div class="size-11 grid place-items-center bg-white/15 rounded-lg group-hover:bg-white/25 transition">
+              <svg viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.6-.4 1-.2 1.1.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A18 18 0 0 1 1 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.7.1.4 0 .7-.2 1l-2.3 2.1z"/></svg>
+            </div>
+            <h4 class="h-section text-white text-[20px] mt-4">Call Us Direct</h4>
+            <p class="text-white/75 text-sm mt-1">Talk to a Yamaha specialist now.</p>
+            <div class="mt-4 flex items-center gap-2 text-white font-bold text-sm group-hover:gap-3 transition-all">
+              +91 98765 43210
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+          <a href="#/motorcycle" class="block bg-soft border border-line rounded-3xl p-6 ring-card hover:bg-line transition group">
+            <div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m9 17 4-9h4l3 4M5 11h6"/></svg>
+            </div>
+            <h4 class="h-section text-[20px] mt-4">Book Test Ride</h4>
+            <p class="text-sub text-sm mt-1">Pick a model. We'll arrange a slot.</p>
+            <div class="mt-4 flex items-center gap-2 text-navy font-bold text-sm group-hover:gap-3 transition-all">
+              Browse models
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="bg-soft border-y border-line">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14">
+        <div class="text-center mb-10">
+          <p class="eyebrow">Why JP Motors</p>
+          <h2 class="h-section text-[28px] lg:text-[36px] mt-1">Buy with confidence</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <div class="bg-white border border-line rounded-2xl p-7 ring-card"><div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2l2-7 4 14 3-9 2 6h5"/></svg></div><h4 class="h-section text-[20px] mt-4">Financing Available</h4><p class="text-sub text-sm mt-2 leading-relaxed">Flexible EMI options across 12+ leading banks. Talk to our finance desk for the best rates.</p></div>
+          <div class="bg-white border border-line rounded-2xl p-7 ring-card"><div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4 class="h-section text-[20px] mt-4">Factory Warranty</h4><p class="text-sub text-sm mt-2 leading-relaxed">24-month official Yamaha factory warranty with optional extended-care plans up to 5 years.</p></div>
+          <div class="bg-white border border-line rounded-2xl p-7 ring-card"><div class="size-11 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13v9H3zM16 9h4l2 3v3h-6"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="18.5" cy="17" r="1.8"/></svg></div><h4 class="h-section text-[20px] mt-4">Doorstep Delivery</h4><p class="text-sub text-sm mt-2 leading-relaxed">On-road registration handled. Free delivery anywhere in Delhi NCR within 7 days of booking.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ============== BIKE DETAIL ============== -->
+  <section id="view-bike" class="view"><div id="bikeDetail"></div></section>
+
+  <!-- ============== MOBILE BOTTOM NAV ============== -->
+  <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur border-t border-line shadow-[0_-2px_16px_rgba(11,18,32,0.06)]" aria-label="Mobile navigation">
+    <ul class="grid grid-cols-4 max-w-[640px] mx-auto px-2">
+      <li>
+        <a href="#/home" data-mnav="home" class="m-tab group flex flex-col items-center gap-1 py-2.5 relative">
+          <span class="m-pill"></span>
+          <svg viewBox="0 0 24 24" class="size-5 m-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+          <span class="m-label text-[10px] uppercase tracking-[0.06em] font-bold">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="#/motorcycle" data-mnav="motorcycle" class="m-tab group flex flex-col items-center gap-1 py-2.5 relative">
+          <span class="m-pill"></span>
+          <!-- Motorcycle icon — direct paths from Figma export -->
+          <svg viewBox="118 14 42 28" class="h-6 w-7 m-icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M151.334 37.8332C153.175 37.8332 154.668 36.3408 154.668 34.4998C154.668 32.6589 153.175 31.1665 151.334 31.1665C149.493 31.1665 148.001 32.6589 148.001 34.4998C148.001 36.3408 149.493 37.8332 151.334 37.8332Z"/>
+            <path d="M131.334 37.8332C133.175 37.8332 134.668 36.3408 134.668 34.4998C134.668 32.6589 133.175 31.1665 131.334 31.1665C129.493 31.1665 128.001 32.6589 128.001 34.4998C128.001 36.3408 129.493 37.8332 131.334 37.8332Z"/>
+            <path d="M152.314 22.9932C154.022 25.0718 154.617 27.0492 154.666 28.0945C153.738 27.6708 152.73 27.4529 151.71 27.4558C148.45 27.4558 145.523 29.6238 144.825 32.5118C144.657 33.2025 144.574 33.5478 144.393 33.6905C144.211 33.8332 143.918 33.8332 143.333 33.8332H139.495C138.905 33.8332 138.61 33.8332 138.429 33.6892C138.246 33.5425 138.166 33.1998 138.007 32.5118C137.346 29.6612 134.663 27.1825 131.87 27.3918C131.589 27.4145 131.447 27.4252 131.35 27.4025C131.255 27.3812 131.158 27.3265 130.963 27.2158C130.402 26.8998 129.829 26.5985 129.278 26.2638C128.901 26.0338 128.586 25.7135 128.363 25.3318C128.14 24.9501 128.016 24.519 128.001 24.0772C127.983 23.5652 128.277 23.0585 128.87 23.1972L137.43 25.2118C138.074 25.3638 138.395 25.4385 138.671 25.3878C138.947 25.3372 139.287 25.1052 139.965 24.6412C141.682 23.4678 144.405 22.3572 147.118 23.3372C147.861 23.6052 148.233 23.7398 148.443 23.7465C148.657 23.7532 148.966 23.6625 149.586 23.4825C150.474 23.2202 151.389 23.0561 152.313 22.9932C151.243 21.6892 149.734 20.3465 147.646 19.1665"/>
+          </svg>
+          <span class="m-label text-[10px] uppercase tracking-[0.06em] font-bold">Bikes</span>
+        </a>
+      </li>
+      <li>
+        <a href="#/scooters" data-mnav="scooters" class="m-tab group flex flex-col items-center gap-1 py-2.5 relative">
+          <span class="m-pill"></span>
+          <!-- Scooter icon — direct paths from Figma export -->
+          <svg viewBox="232 13 20 30" class="h-6 w-5 m-icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M246 19.1665C246 18.1056 245.579 17.0882 244.828 16.3381C244.078 15.5879 243.061 15.1665 242 15.1665C240.939 15.1665 239.922 15.5879 239.172 16.3381C238.421 17.0882 238 18.1056 238 19.1665M246 19.1665H250M246 19.1665C246 20.3705 245.468 21.4505 244.627 22.1838M238 19.1665H234M238 19.1665C238 20.3705 238.532 21.4505 239.373 22.1838M244.627 22.1838C248.855 23.4118 250 27.5772 250 29.8332V36.4998C250 37.2071 249.719 37.8854 249.219 38.3855C248.719 38.8856 248.041 39.1665 247.333 39.1665H244.667M244.627 22.1838C243.898 22.8176 242.965 23.1667 242 23.1665C241.035 23.1667 240.102 22.8176 239.373 22.1838M239.373 22.1838C235.145 23.4118 234 27.5772 234 29.8332V36.4998C234 37.2071 234.281 37.8854 234.781 38.3855C235.281 38.8856 235.959 39.1665 236.667 39.1665H239.333M244.667 39.1665C244.667 39.8737 244.386 40.552 243.886 41.0521C243.386 41.5522 242.707 41.8332 242 41.8332C241.293 41.8332 240.614 41.5522 240.114 41.0521C239.614 40.552 239.333 39.8737 239.333 39.1665M244.667 39.1665V32.4998C244.667 31.7926 244.386 31.1143 243.886 30.6142C243.386 30.1141 242.707 29.8332 242 29.8332C241.293 29.8332 240.614 30.1141 240.114 30.6142C239.614 31.1143 239.333 31.7926 239.333 32.4998V39.1665"/>
+          </svg>
+          <span class="m-label text-[10px] uppercase tracking-[0.06em] font-bold">Scooters</span>
+        </a>
+      </li>
+      <li>
+        <a href="#/contact" data-mnav="contact" class="m-tab group flex flex-col items-center gap-1 py-2.5 relative">
+          <span class="m-pill"></span>
+          <svg viewBox="0 0 24 24" class="size-5 m-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="m-label text-[10px] uppercase tracking-[0.06em] font-bold">Contact</span>
+        </a>
+      </li>
+    </ul>
+    <!-- Bottom safe-area for iOS notch devices -->
+    <div class="pb-[env(safe-area-inset-bottom,0px)]"></div>
+  </nav>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="bg-navy text-white">
+    <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-14 grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/new-logo-red-transparent.png" alt="JP Motors" class="h-12 w-auto bg-white px-2.5 py-1.5 rounded-lg object-contain shrink-0" />
+        </div>
+        <p class="mt-4 text-white/70 text-sm leading-relaxed">Your trusted Yamaha destination in New Delhi. Genuine motorcycles & scooters, transparent pricing, certified service.</p>
+        <div class="mt-5 flex gap-2">
+          <a href="#" aria-label="Instagram" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-navy transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M12 2c2.7 0 3 0 4.1.1 1.1 0 1.8.2 2.4.5.7.3 1.2.6 1.7 1.2.6.5 1 1 1.2 1.7.3.6.5 1.3.5 2.4.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c0 1.1-.2 1.8-.5 2.4-.3.7-.6 1.2-1.2 1.7-.5.6-1 1-1.7 1.2-.6.3-1.3.5-2.4.5-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1.1 0-1.8-.2-2.4-.5-.7-.3-1.2-.6-1.7-1.2-.6-.5-1-1-1.2-1.7-.3-.6-.5-1.3-.5-2.4C2 15 2 14.7 2 12s0-3 .1-4.1c0-1.1.2-1.8.5-2.4.3-.7.6-1.2 1.2-1.7.5-.6 1-1 1.7-1.2.6-.3 1.3-.5 2.4-.5C9 2 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></a>
+          <a href="#" aria-label="Facebook" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-navy transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v3H6v4h3v8h4z"/></svg></a>
+          <a href="#" aria-label="YouTube" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-navy transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M22 7c-.2-1.3-.8-2.3-2-2.5C17.5 4 12 4 12 4s-5.5 0-8 .5C2.8 4.7 2.2 5.7 2 7c-.5 2-.5 5-.5 5s0 3 .5 5c.2 1.3.8 2.3 2 2.5C6.5 20 12 20 12 20s5.5 0 8-.5c1.2-.2 1.8-1.2 2-2.5.5-2 .5-5 .5-5s0-3-.5-5zM10 15V9l5 3-5 3z"/></svg></a>
+          <a href="#" aria-label="Twitter" class="size-9 grid place-items-center rounded-md bg-white/10 hover:bg-navy transition"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M18 2h3l-7 8 8 12h-6l-5-7-6 7H2l8-9L2 2h6l4 6 6-6z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white text-[16px] tracking-wider">QUICK LINKS</h4>
+        <ul class="mt-4 space-y-2.5 text-white/75 text-sm">
+          <li><a href="#/about"      class="hover:underline underline-offset-4 decoration-2">About Us</a></li>
+          <li><a href="#/motorcycle" class="hover:underline underline-offset-4 decoration-2">Motorcycles</a></li>
+          <li><a href="#/scooters"   class="hover:underline underline-offset-4 decoration-2">Scooters & EV</a></li>
+          <li><a href="#/gallery"    class="hover:underline underline-offset-4 decoration-2">Gallery</a></li>
+          <li><a href="#/contact"    class="hover:underline underline-offset-4 decoration-2">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white text-[16px] tracking-wider">VEHICLES</h4>
+        <ul class="mt-4 space-y-2.5 text-white/75 text-sm">
+          <li><a href="#/motorcycle" class="hover:underline underline-offset-4 decoration-2">R-Series Sport</a></li>
+          <li><a href="#/motorcycle" class="hover:underline underline-offset-4 decoration-2">MT-Series Naked</a></li>
+          <li><a href="#/motorcycle" class="hover:underline underline-offset-4 decoration-2">FZ-Series Street</a></li>
+          <li><a href="#/motorcycle" class="hover:underline underline-offset-4 decoration-2">XSR / FZ-X</a></li>
+          <li><a href="#/scooters"   class="hover:underline underline-offset-4 decoration-2">Scooters</a></li>
+          <li><a href="#/scooters"   class="hover:underline underline-offset-4 decoration-2">Electric (EV)</a></li>
+        </ul>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <h4 class="font-display font-bold text-white text-[16px] tracking-wider">CONTACT</h4>
+        <ul class="mt-4 space-y-3 text-white/75 text-sm">
+          <li class="flex items-start gap-2">📞 <span>+91 98765 43210</span></li>
+          <li class="flex items-start gap-2">✉ <span>hello@jpmotors.in</span></li>
+          <li class="flex items-start gap-2">📍 <span>123 Motor Avenue, Auto District,<br/>New Delhi — 110001</span></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-white/10 text-sm">
+          <div class="flex justify-between text-white/70"><span>Mon – Sat</span><span class="text-white">9 AM – 8 PM</span></div>
+          <div class="flex justify-between text-white/70 mt-1"><span>Sunday</span><span class="text-white">10 AM – 5 PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-4 flex flex-col md:flex-row justify-between gap-2 text-xs text-white/55">
+        <span>© 2026 JP Motors. All rights reserved. Yamaha and the Yamaha logo are trademarks of Yamaha Motor Co., Ltd.</span>
+        <span>Designed for riders, by riders.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Bike data ===== */
+    const bikes = [
+      { name:'R3',                  series:'r',  img:'yamaha-r3.webp',         price:'₹3.39 Lakh', engine:'321cc', mileage:'30 km/l',   fuel:'Petrol' },
+      { name:'R15 M',               series:'r',  img:'yamaha-r15m.webp',       price:'₹1.84 Lakh', engine:'155cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'R15 V4',              series:'r',  img:'yamaha-r15v4.webp',      price:'₹1.66 Lakh', engine:'155cc', mileage:'56.7 km/l', fuel:'Petrol' },
+      { name:'R15 S',               series:'r',  img:'yamaha-r15s.webp',       price:'₹1.51 Lakh', engine:'155cc', mileage:'40.8 km/l', fuel:'Petrol' },
+      { name:'MT-03',               series:'mt', img:'yamaha-mt03.webp',       price:'₹3.30 Lakh', engine:'321cc', mileage:'30 km/l',   fuel:'Petrol' },
+      { name:'MT-15 v2.0',          series:'mt', img:'yamaha-mt15.webp',       price:'₹1.59 Lakh', engine:'155cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'XSR 155',             series:'xsr',img:'yamaha-xsr155.webp',     price:'₹1.50 Lakh', engine:'155cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ-S Fi Hybrid',      series:'fz', img:'yamaha-fzs-hybrid.webp', price:'₹1.33 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ-S Fi',             series:'fz', img:'yamaha-fzs-fi.webp',     price:'₹1.26 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ Rave',             series:'fz', img:'yamaha-fzrace.webp',     price:'₹1.32 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ Fi',               series:'fz', img:'yamaha-fzfi.webp',       price:'₹1.18 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ-S Fi Ver 4.0 DLX', series:'fz', img:'yamaha-fzs-fi-v4.webp',  price:'₹1.20 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ Fi Ver 4.0',       series:'fz', img:'yamaha-fzfi-v4.webp',    price:'₹1.16 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ-X Hybrid',         series:'xsr',img:'yamaha-fzx-hybrid.webp', price:'₹1.38 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+      { name:'FZ-X',                series:'xsr',img:'yamaha-fzx.webp',        price:'₹1.21 Lakh', engine:'149cc', mileage:'45 km/l',   fuel:'Petrol' },
+    ];
+
+    const scooters = {
+      scooter: [
+        { name:'Aerox 155 Version S',       img:'yamaha-aerox155vs.webp',       price:'₹1.49 Lakh', engine:'155cc', mileage:'50 km/l', fuel:'Petrol' },
+        { name:'Aerox 155',                 img:'yamaha-aerox155.webp',         price:'₹1.40 Lakh', engine:'155cc', mileage:'40 km/l', fuel:'Petrol' },
+        { name:'RayZR Street Rally 125 Fi', img:'yamaha-rayzr-streetrally.webp',price:'₹89,830',    engine:'125cc', mileage:'50 km/l', fuel:'Petrol' },
+        { name:'RayZR 125 Fi',              img:'yamaha-rayzr125.webp',         price:'₹74,960',    engine:'125cc', mileage:'50 km/l', fuel:'Petrol' },
+        { name:'New Fascino 125 Fi',        img:'yamaha-fascino-new.webp',      price:'₹86,500',    engine:'125cc', mileage:'53 km/l', fuel:'Petrol' },
+        { name:'Fascino 125 Fi',            img:'yamaha-fascino125.webp',       price:'₹76,500',    engine:'125cc', mileage:'50 km/l', fuel:'Petrol' },
+      ],
+      ev: [
+        { name:'EC-06',   img:'yamaha-ec06.webp',    price:'₹1.42 Lakh', topspeed:'79 km/hr', battery:'4 kW', range:'169 km', isEV:true },
+        { name:'Aerox E', img:'yamaha-aerox-e.webp', soon:true, isEV:true },
+      ]
+    };
+
+    const motoHero = {
+      all: { img:'hero-r15m.png'   },
+      r:   { img:'hero-r15m.png'   },
+      mt:  { img:'hero-mt03.png'   },
+      fz:  { img:'hero-fzs-fi.png' },
+      xsr: { img:'hero-xsr155.png' },
+    };
+
+    /* ===== Card templates (light theme) ===== */
+    const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const card = b => `
+      <article class="bg-white border border-line rounded-2xl overflow-hidden flex flex-col ring-card transition hover:-translate-y-0.5">
+        <a href="#/bike/${slugify(b.name)}" class="bike-img block"><img src="assets/${b.img}" alt="${b.name}" class="w-full aspect-[16/10] object-contain p-3" loading="lazy"/></a>
+        <div class="p-5 lg:p-6 flex flex-col gap-4 flex-1">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="h-section text-[20px] leading-tight"><a href="#/bike/${slugify(b.name)}" class="hover:text-navy2">${b.name}</a></h3>
+              <p class="text-sub text-xs uppercase tracking-wider mt-1">Yamaha</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-sub text-[10px] uppercase tracking-wider">Starting from</div>
+              <div class="text-navy font-display font-bold text-[20px] leading-none mt-0.5">${b.price}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-1">
+            ${[['Engine',b.engine],['Mileage',b.mileage],['Fuel',b.fuel]].map(([k,v])=>`
+              <div class="bg-soft border border-line rounded-md py-2 px-2 text-center">
+                <div class="text-sub text-[10px] uppercase tracking-wider">${k}</div>
+                <div class="text-ink font-semibold text-[12px] mt-0.5">${v}</div>
+              </div>`).join('')}
+          </div>
+          <div class="mt-auto pt-2 flex gap-2">
+            <button class="flex-1 btn-primary px-4 py-2.5 rounded text-[12px]" onclick="enquireFor('${b.name.replace(/'/g,"\\'")}')">Enquire</button>
+            <a href="#/bike/${slugify(b.name)}" class="btn-ghost px-4 py-2.5 rounded text-[12px] inline-flex items-center justify-center gap-1.5">
+              View
+              <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>`;
+
+    const evCard = b => `
+      <article class="bg-white border border-line rounded-2xl overflow-hidden flex flex-col ring-card">
+        <div class="bike-img"><img src="assets/${b.img}" alt="${b.name}" class="w-full aspect-[16/10] object-contain p-3"/></div>
+        <div class="p-5 lg:p-6 flex flex-col gap-4 flex-1">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="h-section text-[22px]">${b.name}</h3>
+              <p class="text-sub text-xs uppercase tracking-wider mt-1">Yamaha · EV</p>
+            </div>
+            ${b.soon ? '' : `<div class="text-right shrink-0"><div class="text-sub text-[10px] uppercase tracking-wider">Starting from</div><div class="text-navy font-display font-bold text-[20px]">${b.price}</div></div>`}
+          </div>
+          ${b.soon
+            ? `<div class="mt-auto"><button class="w-full bg-soft border border-line rounded py-3 font-semibold uppercase text-sub tracking-wider text-[12px]" disabled>Coming Soon</button></div>`
+            : `<div class="grid grid-cols-3 gap-2">
+                <div class="bg-soft border border-line rounded-md py-2 px-2 text-center"><div class="text-sub text-[10px] uppercase">Battery</div><div class="text-ink font-semibold text-[12px]">${b.battery}</div></div>
+                <div class="bg-soft border border-line rounded-md py-2 px-2 text-center"><div class="text-sub text-[10px] uppercase">Range</div><div class="text-ink font-semibold text-[12px]">${b.range}</div></div>
+                <div class="bg-soft border border-line rounded-md py-2 px-2 text-center"><div class="text-sub text-[10px] uppercase">Top Speed</div><div class="text-ink font-semibold text-[12px]">${b.topspeed}</div></div>
+              </div>
+              <div class="mt-auto flex gap-2 pt-2">
+                <button class="flex-1 btn-primary px-4 py-2.5 rounded text-[12px]" onclick="enquireFor('${b.name}')">Enquire</button>
+                <a href="#/bike/${slugify(b.name)}" class="btn-ghost px-4 py-2.5 rounded text-[12px] inline-flex items-center justify-center gap-1.5">
+                  View
+                  <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>`}
+        </div>
+      </article>`;
+
+    /* ===== Render ===== */
+    function renderMoto(series='all'){
+      const list = series==='all' ? bikes : bikes.filter(b=>b.series===series);
+      document.getElementById('grid').innerHTML = list.map(card).join('');
+      document.getElementById('motoHeroImg').src = 'assets/' + motoHero[series].img;
+      document.querySelectorAll('#series-tabs button').forEach(b=>{
+        b.classList.toggle('pill-active', b.dataset.series===series);
+        b.classList.toggle('pill', b.dataset.series!==series);
+      });
+    }
+    function renderScoot(cat='scooter'){
+      const list = scooters[cat];
+      document.getElementById('scootGrid').innerHTML = list.map(cat==='ev'?evCard:card).join('');
+      document.getElementById('scootHeroImg').src = cat==='ev' ? 'assets/hero-ec06-banner.png' : 'assets/hero-fascino-banner.jpg';
+      document.querySelectorAll('#scoot-tabs button').forEach(b=>{
+        b.classList.toggle('pill-active', b.dataset.cat===cat);
+        b.classList.toggle('pill', b.dataset.cat!==cat);
+      });
+    }
+
+    /* Featured = curated 3 */
+    document.getElementById('featuredGrid').innerHTML = [bikes[1], bikes[4], bikes[13]].map(card).join('');
+
+    /* Testimonials */
+    const reviews = [
+      { i:'RS', name:'Rahul Sharma', city:'Saket, New Delhi',  text:`"Got my dream R15 V4 with excellent finance options. The team was incredibly helpful from test ride to delivery."` },
+      { i:'PP', name:'Priya Patel',  city:'Gurgaon',           text:`"Best showroom experience ever. Transparent pricing and genuine advice. Highly recommend JP Motors to every Yamaha enthusiast!"` },
+      { i:'AK', name:'Amit Kumar',   city:'Noida',             text:`"Great collection. Staff is knowledgeable and helped me pick the perfect bike for my daily commute and weekend rides."` },
+    ];
+    const review = r => `
+      <div class="bg-white border border-line rounded-2xl p-6 ring-card">
+        <div class="text-navy text-lg tracking-widest">★★★★★</div>
+        <p class="mt-3 text-ink/85 leading-relaxed">${r.text}</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="size-10 rounded-full bg-navy text-white grid place-items-center font-display font-bold">${r.i}</div>
+          <div>
+            <div class="font-semibold text-ink text-sm">${r.name}</div>
+            <div class="text-sub text-xs">${r.city}</div>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('testimonialGrid').innerHTML = reviews.map(review).join('');
+
+    /* Gallery */
+    const galleryItems = [
+      { src:'showroom.png',           cat:'showroom', title:'JP Motors Showroom · Floor', span:'col-span-2 row-span-2' },
+      { src:'gallery-red.png',        cat:'bikes',    title:'Custom Build · Crimson',     span:'' },
+      { src:'gallery-silver.png',     cat:'bikes',    title:'Studio · Silver Concept',    span:'' },
+      { src:'about-race.png',         cat:'lifestyle',title:'Night Highway · R-Series',   span:'' },
+      { src:'hero-mt03.png',          cat:'bikes',    title:'MT-03 · Hyper Naked',        span:'' },
+      { src:'gallery-black-custom.png',cat:'bikes',   title:'Custom · Stealth Edition',   span:'col-span-2' },
+      { src:'yamaha-r15v4.webp',      cat:'bikes',    title:'R15 V4 · Racing Blue',       span:'', contain:true },
+      { src:'yamaha-xsr155.webp',     cat:'bikes',    title:'XSR 155 · Heritage',         span:'', contain:true },
+    ];
+    const galleryGrid = document.getElementById('galleryGrid');
+    const galleryCount = document.getElementById('galleryCount');
+    let lbList = [], lbIdx = 0;
+    function renderGallery(cat='all'){
+      const list = cat==='all' ? galleryItems : galleryItems.filter(i=>i.cat===cat);
+      lbList = list;
+      galleryCount.textContent = list.length;
+      galleryGrid.innerHTML = list.map((it,i)=>`
+        <button data-i="${i}" class="group relative rounded-xl overflow-hidden bg-soft ${it.span} text-left">
+          <img src="assets/${it.src}" class="size-full ${it.contain?'object-contain p-2 bike-img':'object-cover'} group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/0 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+          <div class="absolute inset-x-0 bottom-0 p-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition duration-300">
+            <p class="text-white/70 text-[10px] uppercase tracking-[0.2em] font-bold">${it.cat}</p>
+            <p class="text-white font-display font-bold text-[16px] mt-1">${it.title}</p>
+          </div>
+          <div class="absolute top-3 right-3 size-9 grid place-items-center bg-white/90 text-navy rounded-full opacity-0 group-hover:opacity-100 transition">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </button>
+      `).join('');
+    }
+    document.getElementById('gallery-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button[data-cat]'); if(!b) return;
+      document.querySelectorAll('#gallery-tabs button').forEach(x=>{
+        x.className = 'bg-white text-sub hover:text-ink hover:bg-gray-50 border border-line text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full transition-colors';
+      });
+      b.className = 'bg-navy text-white text-[12px] tracking-[0.08em] font-bold uppercase px-5 py-2 rounded-full shadow-md';
+      renderGallery(b.dataset.cat);
+    });
+    galleryGrid.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-i]'); if(!btn) return;
+      lbIdx = +btn.dataset.i; openLightbox();
+    });
+    /* Lightbox */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCaption');
+    function showLb(){ const it = lbList[lbIdx]; lbImg.src = 'assets/'+it.src; lbCap.textContent = it.title; }
+    function openLightbox(){ lb.classList.remove('hidden'); showLb(); }
+    function closeLightbox(){ lb.classList.add('hidden'); }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx-1+lbList.length)%lbList.length; showLb(); });
+    document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx+1)%lbList.length; showLb(); });
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft')  document.getElementById('lbPrev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+    });
+    renderGallery();
+
+    /* Tabs */
+    document.getElementById('series-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button[data-series]'); if(!b) return;
+      renderMoto(b.dataset.series);
+    });
+    document.getElementById('scoot-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button[data-cat]'); if(!b) return;
+      renderScoot(b.dataset.cat);
+    });
+    renderMoto(); renderScoot();
+
+    /* ===== Hero carousel ===== */
+    let slideIdx = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dotsEl = document.getElementById('heroDots');
+    dotsEl.innerHTML = [...slides].map((_,i)=>`<button data-dot="${i}" class="h-1.5 rounded-full transition-all ${i===0?'w-8 bg-navy':'w-3 bg-white/60'}"></button>`).join('');
+    function goTo(i){
+      slides[slideIdx].classList.replace('opacity-100','opacity-0');
+      slideIdx = (i + slides.length) % slides.length;
+      slides[slideIdx].classList.replace('opacity-0','opacity-100');
+      dotsEl.querySelectorAll('button').forEach((d,k)=>{
+        d.className = 'h-1.5 rounded-full transition-all ' + (k===slideIdx?'w-8 bg-navy':'w-3 bg-white/60');
+      });
+    }
+    setInterval(()=>goTo(slideIdx+1), 5000);
+    dotsEl.addEventListener('click', e => {
+      const d = e.target.closest('button[data-dot]'); if(!d) return;
+      goTo(+d.dataset.dot);
+    });
+
+    /* ===== Mobile drawer ===== */
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const openDrawer  = () => { drawer.classList.add('open');    drawerOverlay.classList.remove('hidden'); };
+    const closeDrawer = () => { drawer.classList.remove('open'); drawerOverlay.classList.add('hidden'); };
+    document.getElementById('menuBtn').addEventListener('click', openDrawer);
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+    /* ===== Search ===== */
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchInput   = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const openSearch  = () => {
+      searchOverlay.classList.remove('hidden');
+      searchInput.value='';
+      searchInput.dispatchEvent(new Event('input')); // shows hint state
+      setTimeout(()=>searchInput.focus(),50);
+    };
+    const closeSearch = () => { searchOverlay.classList.add('hidden'); };
+    document.getElementById('searchBtn').addEventListener('click', openSearch);
+    document.getElementById('searchClose').addEventListener('click', closeSearch);
+    document.getElementById('searchClear').addEventListener('click', ()=>{ searchInput.value=''; searchResults.innerHTML=''; });
+    searchInput.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      if(!q){
+        searchResults.innerHTML = `<div class="p-8 text-center"><p class="text-sub text-sm">Start typing to search the full Yamaha range — try <button onclick="document.getElementById('searchInput').value='r15'; document.getElementById('searchInput').dispatchEvent(new Event('input'))" class="text-navy font-semibold underline">"R15"</button> or <button onclick="document.getElementById('searchInput').value='aerox'; document.getElementById('searchInput').dispatchEvent(new Event('input'))" class="text-navy font-semibold underline">"Aerox"</button>.</p></div>`;
+        return;
+      }
+      const all = [...bikes, ...scooters.scooter, ...scooters.ev];
+      const matches = all.filter(b => b.name.toLowerCase().includes(q)).slice(0,8);
+      searchResults.innerHTML = matches.length
+        ? `<div class="px-4 pt-3 pb-1 text-xs uppercase tracking-wider text-sub">${matches.length} result${matches.length>1?'s':''}</div>` +
+          matches.map(b=>`<a href="#/${b.engine?'motorcycle':'scooters'}" onclick="closeSearch()" class="flex items-center gap-4 p-3 mx-2 hover:bg-soft rounded-lg cursor-pointer border border-transparent hover:border-line transition">
+            <div class="size-16 rounded-md bike-img grid place-items-center shrink-0"><img src="assets/${b.img}" class="size-full object-contain p-1"/></div>
+            <div class="flex-1 min-w-0">
+              <div class="text-ink font-display font-bold text-[18px] leading-tight truncate">${b.name}</div>
+              <div class="text-sub text-sm mt-0.5">${b.price||'EV · Coming Soon'}</div>
+            </div>
+            <svg viewBox="0 0 24 24" class="size-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>`).join('') + '<div class="h-3"></div>'
+        : `<div class="p-8 text-center"><p class="text-ink font-semibold">No results for "${q}"</p><p class="text-sub text-sm mt-1">Try a different model name or browse all motorcycles.</p></div>`;
+    });
+
+    /* ===== Backend config ===== */
+    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://localhost:3000'
+      : window.JPM_API_BASE || ''; // set window.JPM_API_BASE in production
+
+    /* ===== Contact ===== */
+    async function contactSubmit(form){
+      const btn = form.querySelector('button[type=submit], button:not([type])');
+      const originalText = btn?.innerHTML;
+      if (btn){ btn.disabled = true; btn.innerHTML = 'Sending…'; }
+
+      const data = {
+        name:     form.name.value.trim(),
+        phone:    form.phone.value.trim(),
+        email:    form.email.value.trim(),
+        interest: form.interest?.value || null,
+        bike:     form.bike?.value.trim() || null,
+        message:  form.message?.value.trim() || null,
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/enquiries`, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Submission failed');
+
+        const wa = json.whatsapp || {};
+        if (wa.status === 'sent') {
+          alert(`Thanks ${data.name}! Your enquiry has been received and sent to our WhatsApp. We'll be in touch within 24 hours.`);
+        } else if (wa.fallbackUrl) {
+          // Open WhatsApp web/app with prefilled message so user (or staff) can forward
+          if (confirm(`Thanks ${data.name}! Your enquiry has been saved.\n\nWe'll also open WhatsApp so you can send a copy to our team for the fastest response. Continue?`)) {
+            window.open(wa.fallbackUrl, '_blank');
+          }
+        } else {
+          alert(`Thanks ${data.name}! Your enquiry has been received.`);
+        }
+        form.reset();
+      } catch (err) {
+        alert(`Sorry, we couldn't send your enquiry: ${err.message}\nPlease call us at +91 98765 43210.`);
+      } finally {
+        if (btn){ btn.disabled = false; btn.innerHTML = originalText; }
+      }
+    }
+    function enquireFor(name){
+      location.hash = '#/contact';
+      setTimeout(()=>{
+        const f = document.querySelector('#view-contact form');
+        if (f) { f.bike.value = name; f.bike.scrollIntoView({behavior:'smooth', block:'center'}); f.bike.focus(); }
+      }, 120);
+    }
+
+    /* ===== Spec database (Yamaha India published specs) ===== */
+    const specs = {
+      'r3': {
+        tagline: 'Hyper Sport · Twin Cylinder',
+        highlights: ['Liquid-cooled twin cylinder', 'Slipper clutch', 'Inverted fork', 'Aluminium swingarm'],
+        engine: { Type:'Liquid-cooled, 4-stroke, DOHC, Parallel Twin', Displacement:'321 cc', 'Max Power':'42 PS @ 10,750 rpm', 'Max Torque':'29.5 Nm @ 9,000 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'2,090 mm','Width':'730 mm','Height':'1,140 mm','Wheelbase':'1,380 mm','Ground Clearance':'160 mm','Seat Height':'780 mm','Kerb Weight':'170 kg','Fuel Capacity':'14 L' },
+        chassis: { 'Frame':'Diamond, Steel','Front Suspension':'Telescopic Inverted Fork','Rear Suspension':'Swingarm (Link Suspension)','Front Brake':'Hydraulic Single Disc, 298 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'110/70-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'r15-m': {
+        tagline: 'M-Series · Race-bred Supersport',
+        highlights: ['Quick Shifter', 'Traction Control', 'Aluminium Swingarm', 'Bluetooth Y-Connect'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'18.4 PS @ 10,000 rpm', 'Max Torque':'14.2 Nm @ 7,500 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'725 mm','Height':'1,135 mm','Wheelbase':'1,325 mm','Ground Clearance':'170 mm','Seat Height':'815 mm','Kerb Weight':'141 kg','Fuel Capacity':'11 L' },
+        chassis: { 'Frame':'Deltabox','Front Suspension':'Telescopic Upside-down Fork','Rear Suspension':'Linked-type Monocross','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'r15-v4': {
+        tagline: 'R-Series · We R Racing Perfection',
+        highlights: ['Variable Valve Actuation (VVA)', 'Slipper Clutch', 'Traction Control', 'Bi-functional LED Headlight'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'18.4 PS @ 10,000 rpm', 'Max Torque':'14.2 Nm @ 7,500 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'725 mm','Height':'1,135 mm','Wheelbase':'1,325 mm','Ground Clearance':'170 mm','Seat Height':'815 mm','Kerb Weight':'141 kg','Fuel Capacity':'11 L' },
+        chassis: { 'Frame':'Deltabox','Front Suspension':'Telescopic Upside-down Fork','Rear Suspension':'Linked-type Monocross','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17M/C 52P','Rear Tyre':'140/70-R17 M/C 66H' },
+      },
+      'r15-s': {
+        tagline: 'R-Series · Pure Sport Heritage',
+        highlights: ['Single-channel ABS', 'LED Headlight', 'Slipper Clutch', 'Aggressive Stance'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'18.4 PS @ 10,000 rpm', 'Max Torque':'14.2 Nm @ 7,500 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'725 mm','Height':'1,135 mm','Wheelbase':'1,325 mm','Ground Clearance':'170 mm','Seat Height':'815 mm','Kerb Weight':'141 kg','Fuel Capacity':'11 L' },
+        chassis: { 'Frame':'Deltabox','Front Suspension':'Telescopic Fork','Rear Suspension':'Linked-type Monocross','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'mt-03': {
+        tagline: 'Hyper Naked · The Dark Side of Japan',
+        highlights: ['Twin-cylinder Engine', 'Assist & Slipper Clutch', 'Inverted Fork', 'Bi-functional LED Headlight'],
+        engine: { Type:'Liquid-cooled, 4-stroke, DOHC, Parallel Twin', Displacement:'321 cc', 'Max Power':'42 PS @ 10,750 rpm', 'Max Torque':'29.5 Nm @ 9,000 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'2,090 mm','Width':'755 mm','Height':'1,035 mm','Wheelbase':'1,380 mm','Ground Clearance':'160 mm','Seat Height':'780 mm','Kerb Weight':'168 kg','Fuel Capacity':'14 L' },
+        chassis: { 'Frame':'Diamond, Steel','Front Suspension':'Telescopic Inverted Fork','Rear Suspension':'Swingarm (Link Suspension)','Front Brake':'Hydraulic Single Disc, 298 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'110/70-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'mt-15-v2-0': {
+        tagline: 'MT-Series · Hyper Naked',
+        highlights: ['Variable Valve Actuation', 'Inverted Front Forks', 'Aluminium Swingarm', 'Dual-channel ABS'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'18.4 PS @ 10,000 rpm', 'Max Torque':'14.1 Nm @ 7,500 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'810 mm','Height':'1,070 mm','Wheelbase':'1,335 mm','Ground Clearance':'170 mm','Seat Height':'810 mm','Kerb Weight':'141 kg','Fuel Capacity':'10 L' },
+        chassis: { 'Frame':'Deltabox','Front Suspension':'Telescopic Upside-down Fork','Rear Suspension':'Linked-type Monocross','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'xsr-155': {
+        tagline: 'Heritage · Build Your Own Way',
+        highlights: ['Retro Roadster Style', 'VVA Engine', 'Round LED Headlamp', 'Block-pattern Tyres'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'19.3 PS @ 10,000 rpm', 'Max Torque':'14.7 Nm @ 8,500 rpm', Transmission:'6-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'2,007 mm','Width':'804 mm','Height':'1,118 mm','Wheelbase':'1,330 mm','Ground Clearance':'170 mm','Seat Height':'810 mm','Kerb Weight':'134 kg','Fuel Capacity':'10.4 L' },
+        chassis: { 'Frame':'Deltabox','Front Suspension':'Telescopic Upside-down Fork','Rear Suspension':'Swingarm (Link Suspension)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 230 mm','Front Tyre':'110/70-17 Tubeless','Rear Tyre':'140/70-17 Tubeless' },
+      },
+      'fz-s-fi-hybrid': {
+        tagline: 'Street Naked · Smart Motor Generator',
+        highlights: ['Smart Motor Generator (SMG)', 'Y-Connect Bluetooth', 'Stop & Start System', 'LCD Negative Display'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric (Silent)' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'137 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-s-fi': {
+        tagline: 'Street Naked · The Lord of the Streets',
+        highlights: ['Aggressive Streetfighter', 'Single-channel ABS', 'LED Headlight', 'Y-Connect App'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'135 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-rave': {
+        tagline: 'Street Naked · Premium Style',
+        highlights: ['Trellis-style Frame', 'LED Headlight', 'Single-channel ABS', 'Step-up Seat'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'135 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-fi': {
+        tagline: 'Street Naked · The Dark Knight',
+        highlights: ['Muscular Tank Design', 'LED Headlight', 'Single-channel ABS', 'Yamaha Reliability'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'135 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-s-fi-ver-4-0-dlx': {
+        tagline: 'Street Naked · Ver 4.0 Deluxe',
+        highlights: ['Bluetooth Y-Connect', 'Side Stand Engine Cut-off', 'Bi-functional LED', 'Negative LCD Display'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'137 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-fi-ver-4-0': {
+        tagline: 'Street Naked · Ver 4.0',
+        highlights: ['Side Stand Engine Cut-off', 'Bi-functional LED', 'LCD Display', 'Single-channel ABS'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,990 mm','Width':'780 mm','Height':'1,080 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'790 mm','Kerb Weight':'135 kg','Fuel Capacity':'13 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-x-hybrid': {
+        tagline: 'Neo-retro · Crafted Adventure',
+        highlights: ['Smart Motor Generator', 'Crawl Assist', 'Round LED Headlamp', 'Block-pattern Tyres'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric (Silent)' },
+        dimensions: { 'Length':'2,020 mm','Width':'785 mm','Height':'1,115 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'810 mm','Kerb Weight':'139 kg','Fuel Capacity':'10 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'fz-x': {
+        tagline: 'Neo-retro · Crafted Adventure',
+        highlights: ['Round LED Headlamp', 'USB Charger', 'Side Stand Cut-off', 'Block-pattern Tyres'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'149 cc', 'Max Power':'12.4 PS @ 7,250 rpm', 'Max Torque':'13.3 Nm @ 5,500 rpm', Transmission:'5-Speed Constant Mesh', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'2,020 mm','Width':'785 mm','Height':'1,115 mm','Wheelbase':'1,330 mm','Ground Clearance':'165 mm','Seat Height':'810 mm','Kerb Weight':'139 kg','Fuel Capacity':'10 L' },
+        chassis: { 'Frame':'Diamond','Front Suspension':'Telescopic Fork','Rear Suspension':'Swingarm (Link-type Monocross)','Front Brake':'Hydraulic Single Disc, 282 mm','Rear Brake':'Hydraulic Single Disc, 220 mm','Front Tyre':'100/80-17 Tubeless','Rear Tyre':'140/60-R17 Tubeless' },
+      },
+      'aerox-155-version-s': {
+        tagline: 'Sport Scooter · MAXI Style',
+        highlights: ['Variable Valve Actuation', 'Smart Key System', 'Y-Connect App', 'LED Lighting'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'15 PS @ 8,000 rpm', 'Max Torque':'13.9 Nm @ 6,500 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Smart Motor Generator' },
+        dimensions: { 'Length':'1,980 mm','Width':'700 mm','Height':'1,150 mm','Wheelbase':'1,350 mm','Ground Clearance':'145 mm','Seat Height':'790 mm','Kerb Weight':'126 kg','Fuel Capacity':'5.5 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc, 230 mm','Rear Brake':'Hydraulic Single Disc, 230 mm','Front Tyre':'110/80-14 Tubeless','Rear Tyre':'140/70-14 Tubeless' },
+      },
+      'aerox-155': {
+        tagline: 'Sport Scooter · MAXI Style',
+        highlights: ['Variable Valve Actuation', 'Y-Connect App', 'LED Lighting', 'Sport Riding Position'],
+        engine: { Type:'Liquid-cooled, 4-stroke, SOHC, 4-Valve, Single Cylinder', Displacement:'155 cc', 'Max Power':'15 PS @ 8,000 rpm', 'Max Torque':'13.9 Nm @ 6,500 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,980 mm','Width':'700 mm','Height':'1,150 mm','Wheelbase':'1,350 mm','Ground Clearance':'145 mm','Seat Height':'790 mm','Kerb Weight':'126 kg','Fuel Capacity':'5.5 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc, 230 mm','Rear Brake':'Hydraulic Single Disc, 230 mm','Front Tyre':'110/80-14 Tubeless','Rear Tyre':'140/70-14 Tubeless' },
+      },
+      'rayzr-street-rally-125-fi': {
+        tagline: 'Hybrid · Street Rally Edition',
+        highlights: ['Smart Motor Generator', 'Stop & Start System', 'LED Headlight', 'Block-pattern Tyres'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'125 cc', 'Max Power':'8.2 PS @ 6,500 rpm', 'Max Torque':'10.3 Nm @ 5,000 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Smart Motor Generator (Silent)' },
+        dimensions: { 'Length':'1,820 mm','Width':'685 mm','Height':'1,135 mm','Wheelbase':'1,280 mm','Ground Clearance':'145 mm','Seat Height':'785 mm','Kerb Weight':'104 kg','Fuel Capacity':'5.2 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc','Rear Brake':'Drum','Front Tyre':'100/80-12 Tubeless','Rear Tyre':'110/80-12 Tubeless' },
+      },
+      'rayzr-125-fi': {
+        tagline: 'Hybrid · Street Sport',
+        highlights: ['Smart Motor Generator', 'Stop & Start System', 'Y-Connect App', 'LED Headlight'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'125 cc', 'Max Power':'8.2 PS @ 6,500 rpm', 'Max Torque':'10.3 Nm @ 5,000 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Smart Motor Generator (Silent)' },
+        dimensions: { 'Length':'1,820 mm','Width':'685 mm','Height':'1,135 mm','Wheelbase':'1,280 mm','Ground Clearance':'145 mm','Seat Height':'785 mm','Kerb Weight':'103 kg','Fuel Capacity':'5.2 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc','Rear Brake':'Drum','Front Tyre':'100/80-12 Tubeless','Rear Tyre':'110/80-12 Tubeless' },
+      },
+      'new-fascino-125-fi': {
+        tagline: 'Hybrid · Style Icon',
+        highlights: ['Smart Motor Generator', 'Stop & Start System', 'Bluetooth Y-Connect', 'LED Headlight'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'125 cc', 'Max Power':'8.2 PS @ 6,500 rpm', 'Max Torque':'10.3 Nm @ 5,000 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Smart Motor Generator (Silent)' },
+        dimensions: { 'Length':'1,820 mm','Width':'685 mm','Height':'1,150 mm','Wheelbase':'1,280 mm','Ground Clearance':'145 mm','Seat Height':'775 mm','Kerb Weight':'105 kg','Fuel Capacity':'5.2 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc','Rear Brake':'Drum','Front Tyre':'90/100-10 Tubeless','Rear Tyre':'90/100-10 Tubeless' },
+      },
+      'fascino-125-fi': {
+        tagline: 'Style Icon · My Style My Vibe',
+        highlights: ['Side Stand Cut-off', 'Bluetooth Y-Connect', 'LED Headlight', 'Stylish Design'],
+        engine: { Type:'Air-cooled, 4-stroke, SOHC, 2-Valve, Single Cylinder', Displacement:'125 cc', 'Max Power':'8.2 PS @ 6,500 rpm', 'Max Torque':'10.3 Nm @ 5,000 rpm', Transmission:'V-belt Automatic', 'Fuel Supply':'Fuel Injection', Starting:'Electric' },
+        dimensions: { 'Length':'1,820 mm','Width':'685 mm','Height':'1,150 mm','Wheelbase':'1,280 mm','Ground Clearance':'145 mm','Seat Height':'775 mm','Kerb Weight':'104 kg','Fuel Capacity':'5.2 L' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc','Rear Brake':'Drum','Front Tyre':'90/100-10 Tubeless','Rear Tyre':'90/100-10 Tubeless' },
+      },
+      'ec-06': {
+        tagline: 'Electric · Feel the Spark',
+        highlights: ['4 kW Battery', '169 km Range (IDC)', '79 km/hr Top Speed', 'Zero Emissions'],
+        engine: { Type:'Permanent Magnet Synchronous Motor', 'Battery Capacity':'4 kW', 'Range (IDC)':'169 km', 'Top Speed':'79 km/hr', Transmission:'Direct Drive', Starting:'Electric' },
+        dimensions: { 'Length':'1,820 mm','Width':'685 mm','Height':'1,135 mm','Wheelbase':'1,280 mm','Ground Clearance':'145 mm','Seat Height':'790 mm','Kerb Weight':'95 kg' },
+        chassis: { 'Frame':'Underbone','Front Suspension':'Telescopic Fork','Rear Suspension':'Unit Swing','Front Brake':'Hydraulic Single Disc','Rear Brake':'Drum','Front Tyre':'100/80-12 Tubeless','Rear Tyre':'110/80-12 Tubeless' },
+      },
+      'aerox-e': {
+        tagline: 'Electric · Coming Soon',
+        highlights: ['Sport Scooter EV', 'Coming Soon', 'Premium Build', 'Zero Emissions'],
+        engine: { Type:'Electric Motor', 'Battery':'TBA', 'Range':'TBA', 'Top Speed':'TBA' },
+        dimensions: { 'Status':'Coming Soon' },
+        chassis: { 'Status':'Coming Soon' },
+      },
+    };
+
+    /* ===== Detail page renderer ===== */
+    function renderBike(slug){
+      const all = [...bikes, ...scooters.scooter, ...scooters.ev];
+      const bike = all.find(b => slugify(b.name) === slug);
+      const sp = specs[slug];
+      const target = document.getElementById('bikeDetail');
+      if (!bike || !sp) {
+        target.innerHTML = `<div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-20 text-center">
+          <p class="eyebrow">Not Found</p>
+          <h1 class="h-section text-[40px] mt-2">Model not found</h1>
+          <p class="text-sub mt-3">The bike you're looking for doesn't exist or has been removed.</p>
+          <a href="#/motorcycle" class="inline-block mt-6 btn-primary px-7 py-3 rounded">Back to Motorcycles</a>
+        </div>`;
+        return;
+      }
+
+      const isEV = bike.isEV || sp.tagline.includes('Electric');
+      const related = all.filter(b => b !== bike && (b.series === bike.series || (isEV && b.isEV))).slice(0, 4);
+
+      const specBlock = (title, obj) => {
+        const entries = Object.entries(obj);
+        if (!entries.length) return '';
+        return `
+          <div class="bg-white border border-line rounded-2xl p-6 lg:p-8 ring-card">
+            <div class="flex items-center gap-3"><span class="h-1 w-8 bg-navy rounded-full"></span><h3 class="eyebrow">${title}</h3></div>
+            <dl class="mt-5 divide-y divide-line">
+              ${entries.map(([k,v]) => `
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-3 gap-1">
+                  <dt class="text-sub text-sm">${k}</dt>
+                  <dd class="text-ink font-semibold text-sm sm:text-right">${v}</dd>
+                </div>`).join('')}
+            </dl>
+          </div>`;
+      };
+
+      target.innerHTML = `
+        <!-- Breadcrumb -->
+        <div class="bg-soft border-b border-line">
+          <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-4 flex items-center gap-2 text-sm">
+            <a href="#/home" class="text-sub hover:text-navy">Home</a>
+            <svg viewBox="0 0 24 24" class="size-3.5 text-sub" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+            <a href="#/${isEV?'scooters':bike.engine?'motorcycle':'scooters'}" class="text-sub hover:text-navy">${isEV?'EV':bike.series?'Motorcycles':'Scooters'}</a>
+            <svg viewBox="0 0 24 24" class="size-3.5 text-sub" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+            <span class="text-ink font-semibold">${bike.name}</span>
+          </div>
+        </div>
+
+        <!-- Hero -->
+        <div class="bg-white border-b border-line">
+          <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-8 lg:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- Image -->
+            <div class="relative">
+              <div class="bike-img rounded-2xl overflow-hidden aspect-[4/3]">
+                <img src="assets/${bike.img}" alt="${bike.name}" class="size-full object-contain p-6 lg:p-10" />
+              </div>
+              <div class="absolute top-4 left-4 bg-navy text-white text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded">
+                ${bike.series ? bike.series.toUpperCase()+'-Series' : isEV?'Electric':'Scooter'}
+              </div>
+            </div>
+            <!-- Info -->
+            <div>
+              <p class="eyebrow">Yamaha · ${sp.tagline}</p>
+              <h1 class="font-display font-bold text-navy text-[36px] lg:text-[56px] leading-[1.05] uppercase mt-2">${bike.name}</h1>
+              <div class="mt-4 flex items-baseline gap-3">
+                ${bike.price ? `<span class="text-sub text-sm">Starting from</span><span class="text-navy font-display font-bold text-[28px] lg:text-[32px]">${bike.price}</span>` : `<span class="text-sub uppercase tracking-wider text-sm font-bold">Coming Soon</span>`}
+                ${bike.price ? `<span class="text-sub text-xs">Ex-showroom</span>` : ''}
+              </div>
+              <p class="mt-5 text-sub leading-relaxed">${sp.tagline} — engineered by Yamaha for performance, reliability, and the thrill of the ride. Available now at JP Motors with full factory warranty and easy EMI options.</p>
+              <!-- Highlight chips -->
+              <div class="mt-6 flex flex-wrap gap-2">
+                ${sp.highlights.map(h => `<span class="px-3 py-1.5 bg-soft border border-line rounded-full text-xs font-semibold text-ink">${h}</span>`).join('')}
+              </div>
+              <!-- CTAs -->
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <button class="btn-primary px-7 py-3 rounded inline-flex items-center justify-center gap-2" onclick="enquireFor('${bike.name.replace(/'/g,"\\'")}')">
+                  Enquire Now
+                  <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <a href="#/contact" class="btn-ghost px-7 py-3 rounded inline-flex items-center justify-center gap-2">
+                  Book Test Ride
+                </a>
+                <a href="tel:+919876543210" class="border border-line text-ink hover:border-navy hover:text-navy transition px-7 py-3 rounded inline-flex items-center justify-center gap-2 font-bold uppercase tracking-[0.06em] text-[13px]">
+                  <svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.6-.4 1-.2 1.1.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A18 18 0 0 1 1 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.7.1.4 0 .7-.2 1l-2.3 2.1z"/></svg>
+                  Call
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick stat strip -->
+        <div class="bg-navy text-white">
+          <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 text-center">
+            ${(()=>{
+              const e = sp.engine;
+              const cards = isEV
+                ? [['Battery', e['Battery Capacity']||'—'], ['Range', e['Range (IDC)']||'—'], ['Top Speed', e['Top Speed']||'—'], ['Type', 'Electric']]
+                : [['Engine', e.Displacement||'—'], ['Power', (e['Max Power']||'').split('@')[0].trim()||'—'], ['Torque', (e['Max Torque']||'').split('@')[0].trim()||'—'], ['Mileage', bike.mileage||'—']];
+              return cards.map(([k,v])=>`
+                <div>
+                  <div class="text-white/60 text-[10px] uppercase tracking-[0.18em]">${k}</div>
+                  <div class="text-white font-display font-bold text-[20px] sm:text-[24px] lg:text-[28px] leading-tight mt-1">${v}</div>
+                </div>`).join('');
+            })()}
+          </div>
+        </div>
+
+        <!-- Spec sections -->
+        <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-12 lg:py-16">
+          <p class="eyebrow">Specifications</p>
+          <h2 class="h-section text-[28px] lg:text-[40px] mt-1">Full Technical Specs</h2>
+          <p class="text-sub mt-3 max-w-2xl">Complete engineering details — sourced from Yamaha India's official specifications.</p>
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+            ${specBlock('Engine & Transmission', sp.engine)}
+            ${specBlock('Dimensions & Weight', sp.dimensions)}
+            ${specBlock('Chassis & Brakes', sp.chassis)}
+          </div>
+        </section>
+
+        <!-- Why JP Motors strip -->
+        <section class="bg-soft border-y border-line">
+          <div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white border border-line rounded-2xl p-6"><div class="size-10 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2l2-7 4 14 3-9 2 6h5"/></svg></div><h4 class="h-section text-[18px] mt-3">EMI from ₹3,499/mo</h4><p class="text-sub text-sm mt-1">Tenure up to 36 months</p></div>
+            <div class="bg-white border border-line rounded-2xl p-6"><div class="size-10 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4 class="h-section text-[18px] mt-3">2-Year Warranty</h4><p class="text-sub text-sm mt-1">Yamaha factory + extended care</p></div>
+            <div class="bg-white border border-line rounded-2xl p-6"><div class="size-10 grid place-items-center bg-navy/10 text-navy rounded-lg"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13v9H3zM16 9h4l2 3v3h-6"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="18.5" cy="17" r="1.8"/></svg></div><h4 class="h-section text-[18px] mt-3">Free Doorstep Delivery</h4><p class="text-sub text-sm mt-1">Delhi NCR · within 7 days</p></div>
+          </div>
+        </section>
+
+        ${related.length ? `
+        <!-- Related -->
+        <section class="max-w-[1280px] mx-auto px-4 lg:px-8 py-12 lg:py-16">
+          <div class="flex items-end justify-between mb-6">
+            <div><p class="eyebrow">Also explore</p><h2 class="h-section text-[24px] lg:text-[32px] mt-1">Similar Models</h2></div>
+            <a href="#/${isEV?'scooters':'motorcycle'}" class="hidden sm:inline-flex items-center gap-2 text-navy font-semibold text-sm hover:gap-3 transition-all">View all
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            ${related.map(r => `
+              <a href="#/bike/${slugify(r.name)}" class="bg-white border border-line rounded-2xl overflow-hidden ring-card hover:-translate-y-0.5 transition group block">
+                <div class="bike-img"><img src="assets/${r.img}" class="w-full aspect-[16/10] object-contain p-2"/></div>
+                <div class="p-4">
+                  <h4 class="font-display font-bold text-ink text-[15px] uppercase">${r.name}</h4>
+                  <p class="text-sub text-xs mt-0.5">${r.price || 'Coming Soon'}</p>
+                </div>
+              </a>`).join('')}
+          </div>
+        </section>` : ''}
+      `;
+    }
+
+    /* ===== Count-up animation ===== */
+    function animateCount(el){
+      const target = +el.dataset.target;
+      const fmt = el.dataset.format;
+      const duration = 1400;
+      const start = performance.now();
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      function tick(now){
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const value = Math.round(target * easeOut(progress));
+        el.textContent = fmt === 'comma' ? value.toLocaleString('en-IN') : value.toString();
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCount(e.target);
+          countObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    /* ===== Scroll reveal ===== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+    // Fail-safe: any reveal element scrolled past viewport without firing gets the .in class
+    function flushPastViewport(){
+      const winH = window.innerHeight;
+      document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .reveal-scale, .stagger').forEach(el => {
+        if (el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        // Element is at least partially visible OR fully scrolled past
+        if (r.top < winH * 0.95) {
+          el.classList.add('in');
+          revealObserver.unobserve(el);
+        }
+      });
+    }
+    window.addEventListener('scroll', () => {
+      // Lightweight rAF debounce
+      if (flushPastViewport._raf) return;
+      flushPastViewport._raf = requestAnimationFrame(() => {
+        flushPastViewport._raf = null;
+        flushPastViewport();
+      });
+    }, { passive: true });
+
+    function autoTagReveals(){
+      // Auto-tag eligible elements within the active view
+      const view = document.querySelector('.view.active');
+      if (!view) return;
+      // Reset and observe count-up elements
+      view.querySelectorAll('.count').forEach(el => {
+        el.textContent = '0';
+        countObserver.observe(el);
+      });
+      // Schedule a flush after observers settle — covers the case where
+      // page loads scrolled (e.g. back-nav) and observer doesn't fire for off-screen elements
+      setTimeout(flushPastViewport, 50);
+      setTimeout(flushPastViewport, 400);
+      // Tag headings + paragraphs at section level
+      view.querySelectorAll('section, .reveal, .reveal-l, .reveal-r, .reveal-scale, .stagger').forEach(el => {
+        // top-level section gets reveal if not already tagged
+        if (el.tagName === 'SECTION' && !el.classList.contains('reveal') && !el.classList.contains('stagger') && !el.classList.contains('reveal-l') && !el.classList.contains('reveal-r') && !el.classList.contains('reveal-scale')) {
+          el.classList.add('reveal');
+        }
+        revealObserver.observe(el);
+      });
+      // Tag grids of cards as stagger
+      view.querySelectorAll('.grid:not(.reveal):not(.stagger)').forEach(grid => {
+        const kids = grid.children.length;
+        if (kids >= 2 && kids <= 12 && grid.querySelector('article, a, div, button')) {
+          grid.classList.add('stagger');
+          revealObserver.observe(grid);
+        }
+      });
+    }
+
+    /* ===== Hash router ===== */
+    const routes = ['home','about','motorcycle','scooters','gallery','contact','bike'];
+    function route(){
+      let raw = location.hash.replace(/^#\/?/,'') || 'home';
+      const parts = raw.toLowerCase().split('/');
+      let r = parts[0];
+      if (!routes.includes(r)) r = 'home';
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-'+r).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route===r));
+      // Mobile bottom-nav active state — "bike" detail counts as motorcycles unless it's an EV/scooter
+      const mobileKey = (r === 'bike' && parts[1]) ? (parts[1].includes('aerox')||parts[1].includes('rayzr')||parts[1].includes('fascino')||parts[1].includes('ec-06')||parts[1].includes('aerox-e') ? 'scooters' : 'motorcycle') : r;
+      document.querySelectorAll('.m-tab').forEach(a => a.classList.toggle('active', a.dataset.mnav===mobileKey));
+      if (r === 'bike' && parts[1]) renderBike(parts[1]);
+      window.scrollTo({top:0});
+      // Re-arm scroll reveal for the newly activated view
+      requestAnimationFrame(() => {
+        autoTagReveals();
+        flushPastViewport();
+      });
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>
